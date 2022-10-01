@@ -41,7 +41,7 @@ end
 # Tasks
 # -----------------------------------------------------------------------------
 task :default => 'postgresql:default'
-task :release => 'realease:default'
+task :release => 'release:default'
 
 # -----------------------------------------------------------------------------
 # Rules
