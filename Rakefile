@@ -50,6 +50,14 @@ rule '.postgresql.sql' => ->(f) { release(f) } do |t|
    touch t.name, :mtime => reference_time(t.source)
 end
 
+rule '.sql.zip' => '.sql' do |t|
+  sh %(7z a #{t.name} #{t.source})
+end
+
+rule '.sql.gz' => '.sql' do |t|
+  sh %(gzip -c -9 #{t.source} > #{t.name})
+end
+
 # -----------------------------------------------------------------------------
 # Namespaces
 # -----------------------------------------------------------------------------
@@ -112,4 +120,17 @@ namespace :postgresql do
   end
 
   task :default => [ 'upstream:default', :commit ]
+end
+
+# -----------------------------------------------------------------------------
+
+namespace :release do
+  task :create_archives do
+    Rake::FileList['.sql'].each do |sql_file|
+      %w( gz zip ).each do |ext|
+        Rake::Task[[sql_file, ext].join('.')]
+      end
+    end
+  end
+  task :default => :create_archives
 end
