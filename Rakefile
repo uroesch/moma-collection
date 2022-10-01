@@ -127,7 +127,7 @@ end
 
 namespace :release do
   task :create_archives do
-    Rake::FileList['.sql'].each do |sql_file|
+    Rake::FileList['*.sql'].each do |sql_file|
       %w( gz zip ).each do |ext|
         Rake::Task[[sql_file, ext].join('.')]
       end
