@@ -21,7 +21,7 @@ jobs:
     steps:
       - name: env
         shell: bash
-        run: env | grep HUB_TOK
+        run: env | grep HUB_TOK || :
 
       - name: Checkout repo
         uses: actions/checkout@v2
