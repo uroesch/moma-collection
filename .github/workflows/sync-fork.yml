@@ -22,7 +22,7 @@ jobs:
       - name: env
         shell: bash
         run: |
-          env | grep HUB_TOK || :
+          env | grep GITHUB || :
 
       - name: Checkout repo
         uses: actions/checkout@v2
