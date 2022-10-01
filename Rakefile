@@ -55,7 +55,7 @@ rule '.sql.zip' => '.sql' do |t|
   sh %(7z a #{t.name} #{t.source})
 end
 
-rule '.sql.gz' => '.sql' do |t|
+rule '.sql.gz' => ->(f) { f.ext } do |t|
   sh %(gzip -c -9 #{t.source} > #{t.name})
 end
 
