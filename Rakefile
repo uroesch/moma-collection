@@ -16,6 +16,7 @@ REFERENCE_EXT   = 'json'
 # Setup
 # -----------------------------------------------------------------------------
 Rake.application.options.trace_rules = true
+Rake::FileList['rake/*.rb'].each { |lib| require File.expand_path(lib) }
 Rake::FileList['rake/*.rake'].each { |rake| load rake }
 
 # -----------------------------------------------------------------------------

@@ -20,15 +20,9 @@ namespace :release do
     end
   end
 
-  desc 'Find the latest upstream release tag'
-  task :upstream_tag => :create_archives do
-    tag_glob      = '20[0-9][0-9]-[01][0-9]-[0-3][0-9]'
-    @upstream_tag = %x{git describe --match '#{tag_glob}' --tags --abbrev=0}
-  end
-
   desc 'Create a release and upload to GH'
-  task :create_release => :upstream_tag do
-    tag  = 'sql-release-%s' % [ @upstream_tag ]
+  task :create_release => :create_archives do
+    tag  = 'sql-release-%s' % [ upstream_tag ]
     repo = 'uroesch/moma-collection'
     begin
       gh = Octokit::Client.new(access_token: ENV['GITHUB_TOKEN'])
